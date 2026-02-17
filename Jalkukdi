@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For JNU ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family: Arial, sans-serif;
+text-align:center;
+color:white;
+background: linear-gradient(135deg,#ff758c,#ff7eb3);
+overflow-x:hidden;
+}
+
+.page{display:none;padding:40px 20px;}
+.active{display:block;}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:25px;
+background:#ff4d6d;
+color:white;
+margin-top:20px;
+font-size:16px;
+}
+
+input{
+padding:10px;
+border-radius:20px;
+border:none;
+text-align:center;
+}
+
+.cake{
+font-size:120px;
+position:relative;
+cursor:pointer;
+}
+
+.flame{
+width:14px;
+height:14px;
+background:orange;
+border-radius:50%;
+position:absolute;
+top:-10px;
+left:50%;
+transform:translateX(-50%);
+display:none;
+animation:flicker 0.4s infinite alternate;
+}
+
+@keyframes flicker{
+from{opacity:1;}
+to{opacity:0.5;}
+}
+
+.petal{
+position:fixed;
+top:-20px;
+font-size:20px;
+animation:fall 5s linear forwards;
+}
+
+@keyframes fall{
+to{transform:translateY(100vh);}
+}
+
+.heart{
+width:120px;
+height:120px;
+background:red;
+margin:50px auto;
+position:relative;
+transform:rotate(-45deg);
+animation:beat 1s infinite;
+}
+
+.heart:before,
+.heart:after{
+content:"";
+width:120px;
+height:120px;
+background:red;
+border-radius:50%;
+position:absolute;
+}
+
+.heart:before{top:-60px;left:0;}
+.heart:after{left:60px;top:0;}
+
+@keyframes beat{
+50%{transform:scale(1.2) rotate(-45deg);}
+}
+
+.quote{
+font-weight:bold;
+font-size:22px;
+}
+
+.floating span{
+position:fixed;
+font-size:18px;
+animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-20vh);}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="birthdayMusic">
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5c5f6c5fa2.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="softMusic" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_946b8d5b54.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PASSWORD -->
+<div class="page active" id="p1">
+<h2>Enter Password 🔐</h2>
+<input type="password" id="pass">
+<br>
+<button onclick="checkPass()">Open</button>
+</div>
+
+<!-- CAKE -->
+<div class="page" id="p2">
+<h2>Tap the cake 🎂</h2>
+<div class="cake" onclick="cutCake()">
+🎂
+<div class="flame" id="flame"></div>
+</div>
+</div>
+
+<!-- MESSAGE -->
+<div class="page" id="p3">
+<p>
+Happy Birthday my love, my everything 🥺🫀
+<br><br>
+May Allah fulfill all your wishes and all your dreams ✨ You deserve the whole world and more. You are always in my prayers, every single day 🤲🏻💞
+<br><br>
+Right now I’m not with you… but my heart 💓, my brain 🧠, my soul 🫀 — they are always with you 🥺🫂
+<br><br>
+JNU🥺🫀…
+<br><br>
+Every time I close my eyes, your smile takes me into the most beautiful dreams 🌙✨ Your eyes are just magic ✨ and your smile is the best thing in my world 🥺💖
+<br><br>
+I love you sooo much meli jn 🥺🫀💞
+<br><br>
+I am always yours…
+<br><br>
+your babe 🥺💗 
+<br>your kukul 🥺🫶🏻 
+<br>your jalkukda 🥺💞 
+<br>your khinmoot 🥺🫂 
+<br>your hoon 🥺🫀 
+<br>your haput 🥺💖
+<br><br>
+Forever and always 🤍✨
+</p>
+<button onclick="next(4)">Next</button>
+</div>
+
+<!-- APOLOGY -->
+<div class="page" id="p4">
+🧸
+<p>
+I know I hurt you every time… and I hate myself for that 🥺🫀
+<br><br>
+You don’t deserve the pain I give you. You only deserve love, peace, and happiness.
+<br><br>
+I’m really sorry… not just in words, but from my heart.
+<br><br>
+Please don’t think I don’t care — I care too much. I just fail sometimes.
+<br><br>
+I love you so much JNU🥺🫀
+</p>
+<button onclick="next(5)">Next</button>
+</div>
+
+<!-- SLAP -->
+<div class="page" id="p5">
+<h2>Slap Me 10 Times 👋</h2>
+<img src="https://i.postimg.cc/MZ370Ws8/IMG-3029.jpg" width="200" id="slapImg">
+<p id="count">Slaps: 0 / 10</p>
+</div>
+
+<!-- QUOTE -->
+<div class="page" id="p6">
+<img src="https://i.postimg.cc/SN4NTPg8/IMG-1453.jpg" width="250">
+<p class="quote">
+"Love is never lost. If not reciprocated, it will flow back and soften and purify the heart."
+</p>
+<button onclick="next(7)">Next</button>
+</div>
+
+<!-- FINAL -->
+<div class="page" id="p7">
+<div class="heart"></div>
+<h2>I Love You Zeeshana ❤️</h2>
+<div class="floating" id="floating"></div>
+</div>
+
+<script>
+
+let slaps=0;
+
+function checkPass(){
+if(document.getElementById("pass").value==="khinmaac"){
+document.getElementById("birthdayMusic").play();
+document.getElementById("flame").style.display="block";
+next(2);
+}else{alert("Wrong password");}
+}
+
+function cutCake(){
+document.getElementById("birthdayMusic").pause();
+document.getElementById("softMusic").play();
+for(let i=0;i<30;i++){
+let p=document.createElement("span");
+p.className="petal";
+p.innerHTML="🌸";
+p.style.left=Math.random()*100+"vw";
+document.body.appendChild(p);
+setTimeout(()=>p.remove(),5000);
+}
+setTimeout(()=>next(3),2000);
+}
+
+function next(n){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById("p"+n).classList.add("active");
+}
+
+document.getElementById("slapImg").onclick=function(){
+slaps++;
+document.getElementById("count").innerText="Slaps: "+slaps+" / 10";
+if(slaps>=10){next(6);}
+};
+
+setInterval(()=>{
+let names=["Zeeshana 💖","Baby 🫶","Khinmaac 🥺","JNU 🫀"];
+let s=document.createElement("span");
+s.innerText=names[Math.floor(Math.random()*names.length)];
+s.style.left=Math.random()*100+"vw";
+document.getElementById("floating").appendChild(s);
+setTimeout(()=>s.remove(),6000);
+},500);
+
+</script>
+
+</body>
+</html>
